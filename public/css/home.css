@@ -1,3 +1,107 @@
-@import url("recent-job.css");
-@import url("record-number.css");
-@import url("latest-job-list.css");
+:root{
+  --main-green: #309689;
+  --main-green-darker: #2a8177;
+  --text-muted: rgba(0,0,0,.7);
+}
+
+/* Hero (fallback nếu không có partial) */
+.hero{ padding: 64px 5% 24px; background: #f8faf9; border-bottom: 1px solid #eef2f1; }
+.hero-inner{ max-width: 1120px; margin: 0 auto; }
+.hero-title{ margin:0 0 8px; font-size: clamp(28px, 4vw, 44px); line-height:1.15; }
+.hero-sub{ margin:0 0 16px; font-size: clamp(14px, 2.4vw, 18px); color:#444; }
+.hero-cta{ display:flex; gap:12px; }
+.btn{ display:inline-flex; align-items:center; justify-content:center; height:40px; padding:0 16px; border-radius:8px; font-weight:600; text-decoration:none; border:1px solid #e5e7eb; color:#111; background:#fff; }
+.btn:hover{ background:#f3f4f6; }
+.btn-primary{ background: var(--main-green); color:#fff; border-color: transparent; }
+.btn-primary:hover{ background: var(--main-green-darker); }
+
+/* Sections */
+.recent-jobs{ padding: 40px 5% 16px; }
+.recent-job-title{ position:relative; display:flex; flex-direction:column; gap: 8px; }
+.recent-job-title h1{ font-size: clamp(28px, 5vw, 48px); margin:0; }
+.recent-job-title h4{ font-weight: 400; margin: 0; color:#444; }
+.view-all-job{
+  position:absolute; right:0; bottom:-4px;
+  color: var(--main-green); text-decoration: underline; font-weight: 600; font-size: 1.05rem;
+}
+
+.latest-list{ display:flex; flex-direction:column; gap:16px; padding: 0 5% 24px; }
+
+/* Job card */
+.job-card{
+  position:relative;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between;
+  padding:20px; border:1px solid #e5e7eb; border-radius:12px; background:#fff;
+  box-shadow: 0 4px 8px rgba(0,0,0,.03);
+}
+
+.time-ago-badge{
+  position:absolute; top:12px; left:12px;
+  background:#e6f7ee; color: var(--main-green);
+  font-size: 12px; padding: 4px 8px; border-radius: 6px; font-weight: 700;
+}
+
+.job-right-element{
+  position:absolute; top:12px; right:12px; display:flex; flex-direction:column; align-items:flex-end; gap: 16px;
+}
+.bookmark-icon{
+  background:transparent; border:none; cursor:pointer; color: var(--main-green);
+  padding:6px; border-radius:8px;
+}
+.bookmark-icon:hover{ background: #f3faf8; }
+
+.job-details-btn{
+  padding: 10px 16px; background: var(--main-green); color:#fff; border-radius:8px; text-decoration:none; font-weight:700;
+}
+.job-details-btn:hover{ background: var(--main-green-darker); }
+
+.job-info-main{ display:flex; flex-direction:column; gap: 14px; padding-top: 16px; }
+.title-comp{ display:flex; flex-direction:column; gap: 6px; margin-left: 8px; }
+.job-title{ margin:0; font-size: 1.4rem; font-weight:700; color:#333; }
+.job-company{ margin:0; font-size: 14px; color:#666; }
+
+.secondary-info{
+  display:flex; flex-wrap: wrap; gap: 12px; margin-left: 8px;
+}
+.info-job-summary{ display:flex; align-items:center; gap:6px; min-width: 170px; }
+.info-job-summary svg{ color: var(--main-green); }
+.info-job-summary p{
+  margin:0; font-size: 12px; color:#777; white-space: nowrap;
+}
+
+/* Record numbers */
+.record-number{
+  margin: 40px 5% 56px;
+  display:flex; justify-content: space-around; align-items: stretch; gap: 16px; flex-wrap: wrap;
+}
+.number-each{ flex:1 1 260px; display:flex; flex-direction:column; gap:10px; padding-right: 10%; }
+.number-plus{ color: var(--main-green); font-size: 2rem; font-weight: 800; }
+.number-title{ font-size: 1.2rem; font-weight: 700; }
+.added-info{ color: var(--text-muted); font-size: .95rem; }
+
+/* Empty state */
+.empty-jobs{
+  border:1px dashed #d1d5db; border-radius: 10px; padding: 20px; color:#6b7280; background:#fafafa;
+}
+
+/* Responsive */
+@media (max-width: 720px){
+  .view-all-job{ position:static; align-self:flex-start; margin-top: 6px; }
+}
+
+.hero {
+	position: relative;
+	top: 0;
+	background-color: black;
+	height: 50vh;
+	width: 100vw;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+}
+.call,
+.subcall { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+.call   { color: #fff; font-size: clamp(2.2rem, 5vw, 4rem); text-align: center; line-height: 1.1; margin: 0; }
+.subcall{ color: rgba(255,255,255,0.7); font-weight: 400; text-align: center; margin: 0; max-width: 960px; }

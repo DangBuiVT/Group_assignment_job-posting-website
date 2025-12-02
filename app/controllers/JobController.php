@@ -1,66 +1,59 @@
 <?php
-// controllers/JobController.php
-require_once __DIR__ . '/../models/Job.php';
+declare(strict_types=1);
 
-class JobController {
-    public function index() {
-        $filter_choices = Job::getFilterChoices();
+require_once __DIR__ . '/../../config/config.php';
+require_once __DIR__ . '/../models/jobs.php';
+require_once __DIR__ . '/../models/auth.php';
 
-        $cat_array = $filter_choices[0];
-        $loc_array = $filter_choices[1];
-        $job_type_array = $filter_choices[2];
+final class JobController {
+	public function index(): void {
+		$baseUrl = "http://localhost:8000";
 
-        // 1️⃣ Lấy input từ query string
-        $filters = [
-            'location'   => $_GET['location'] ?? '',
-            'category'   => $_GET['category'] ?? [],
-            'type'       => $_GET['job-type'] ?? [],
-            'posted_at'  => $_GET['date_posted'] ?? '',
-            'max_salary' => $_GET['max-salary'] ?? '',
-        ];
-        // print_r($filters);
-        $isDescending = !(isset($_GET['sort']) && $_GET['sort'] === 'asc');
+		// --- Lấy query params ---
+		$page  = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
+		$query = isset($_GET['q']) ? trim((string)$_GET['q']) : '';
+		$cat   = isset($_GET['category']) ? trim((string)$_GET['category']) : null;
+		$sort  = isset($_GET['sort']) ? trim((string)$_GET['sort']) : 'recent';
 
-        // 2️⃣ Gọi Model để lấy danh sách job
-        $jobs = Job::getFilteredJobs($filters, $isDescending);
+		// Giới hạn sort hợp lệ
+		$allowedSort = ['recent', 'salary_desc', 'deadline_asc'];
+		if (!in_array($sort, $allowedSort, true)) {
+			$sort = 'recent';
+		}
 
-        // 3️⃣ Phân trang
-        $page = isset($_GET['page-order']) ? (int)$_GET['page-order'] : 1;
-        $page_offset = 10;
-        $total_jobs = count($jobs);
-        $prev_page_max = ($page - 1) * $page_offset;
-        $page_max = min($prev_page_max + $page_offset, $total_jobs);
-        $show_statement = "Show " . ($prev_page_max + 1) . "-$page_max of $total_jobs";
+		$perPage = 10;
+		$offset  = ($page - 1) * $perPage;
 
-        $jobs_to_display = array_slice($jobs, $prev_page_max, $page_offset);
+		// --- Lấy categories (sidebar, filter) ---
+		$categories = job_categories_all();
 
-        $viewData = [
-            'cat_array' => $cat_array,
-            'loc_array' => $loc_array,
-            'job_type_array' => $job_type_array,
-            'jobs_to_display' => $jobs_to_display,
-            'show_statement' => $show_statement,
-            'isDescending' => $isDescending,
-            'page' => $page,
-            'page_max' => $page_max,
-            'total_jobs' => $total_jobs
-        ];
-        /* extract($viewData); */
-        
-        return $viewData;
+		// --- Lấy jobs + total ---
+		$totalJobs = jobs_count_with_filters($query, $cat);
+		$totalPages = max(1, (int)ceil($totalJobs / $perPage));
 
-        // 4️⃣ Gửi dữ liệu cho View
-        //include __DIR__ . '/../../resources/views/job/list-job.php';
-    }
+		// Nếu page > totalPages thì đưa về page cuối
+		if ($page > $totalPages) {
+			$page   = $totalPages;
+			$offset = ($page - 1) * $perPage;
+		}
 
-    public function getJobSpecific() {
-        $job_id = intval($_GET['jid']);
-        $job_specific = Job::JobSpecific($job_id);
+		$jobs = jobs_find_with_filters($query, $cat, $sort, $perPage, $offset);
 
-        $viewData = [
-            'job_specific' => $job_specific
-        ];
+		// --- SEO meta ---
+		$pageTitle = 'Jobs – Maiko Job Site';
+		if ($query) {
+			$pageTitle = 'Jobs – Search: ' . $query . ' - Maiko Job Site';
+		}
+		$pageDesc  = 'Browse and search job opportunities from verified employers on Maiko Job Site.';
+		$canonical = $baseUrl . ($_SERVER['REQUEST_URI'] ?? '/');
+		$ogImage   = $baseUrl . 'assets/og/maiko-jobs.jpg';
 
-        return $viewData;
-    }
+		$active = 'jobs';
+
+		// --- Biến cho view ---
+		$currentCategorySlug = $cat;
+
+		$view_file = __DIR__ . '/../../resources/views/jobs.php';
+		require __DIR__ . '/../../resources/views/layout.php';
+	}
 }

@@ -1,0 +1,382 @@
+.admin-dashboard {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 24px 16px 40px;
+}
+
+/* Header */
+.ad-header {
+	display:flex;
+	flex-wrap:wrap;
+	justify-content:space-between;
+	align-items:flex-start;
+	gap:12px;
+	margin-bottom:18px;
+}
+.ad-header-left {
+	display:flex;
+	flex-direction:column;
+	gap:6px;
+}
+.ad-title {
+	font-size:1.8rem;
+	font-weight:800;
+	color:#111827;
+	margin:0;
+	display:flex;
+	align-items:center;
+	gap:10px;
+}
+.ad-title i {
+	color:#309689;
+}
+.ad-sub {
+	font-size:0.95rem;
+	color:#6B7280;
+	margin:0;
+}
+.ad-badge-row {
+	display:flex;
+	align-items:center;
+	gap:8px;
+	flex-wrap:wrap;
+	margin-top:4px;
+}
+.ad-role-pill {
+	display:inline-flex;
+	align-items:center;
+	gap:6px;
+	border-radius:999px;
+	padding:4px 10px;
+	font-size:0.8rem;
+	background:#FEF3C7;
+	color:#92400E;
+}
+.ad-role-pill i {
+	font-size:0.8rem;
+}
+.ad-user-pill {
+	display:inline-flex;
+	align-items:center;
+	gap:6px;
+	font-size:0.85rem;
+	color:#4B5563;
+}
+
+/* Actions */
+.ad-actions {
+	display:flex;
+	align-items:center;
+	gap:8px;
+	flex-wrap:wrap;
+}
+.ad-btn-outline {
+	border-radius:999px;
+	border:1px solid #E5E7EB;
+	background:#F9FAFB;
+	color:#374151;
+	font-size:0.85rem;
+	padding:8px 14px;
+	display:inline-flex;
+	align-items:center;
+	gap:6px;
+	text-decoration:none;
+	cursor:pointer;
+}
+.ad-btn-outline:hover {
+	background:#E5E7EB;
+}
+.ad-btn-primary {
+	border-radius:999px;
+	border:none;
+	background:#309689;
+	color:#fff;
+	font-size:0.85rem;
+	padding:8px 14px;
+	display:inline-flex;
+	align-items:center;
+	gap:6px;
+	text-decoration:none;
+	cursor:pointer;
+	font-weight:600;
+}
+.ad-btn-primary:hover {
+	background:#27786f;
+}
+
+/* Flash */
+.ad-flash {
+	border-radius:10px;
+	padding:10px 12px;
+	font-size:0.85rem;
+	margin-bottom:12px;
+	display:flex;
+	gap:8px;
+	align-items:flex-start;
+}
+.ad-flash-success {
+	background:#ECFDF5;
+	color:#166534;
+	border:1px solid #BBF7D0;
+}
+.ad-flash-error {
+	background:#FEF2F2;
+	color:#991B1B;
+	border:1px solid #FECACA;
+}
+.ad-flash i {
+	margin-top:2px;
+}
+
+/* Stats */
+.ad-stats-grid {
+	display:grid;
+	grid-template-columns: repeat(4, minmax(0,1fr));
+	gap:12px;
+	margin-bottom:18px;
+}
+@media (max-width: 1024px) {
+	.ad-stats-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+	.ad-stats-grid { grid-template-columns: repeat(1, minmax(0,1fr)); }
+}
+.ad-stat-card {
+	border-radius:14px;
+	border:1px solid #E5E7EB;
+	background:#fff;
+	padding:12px 12px 10px;
+	display:flex;
+	flex-direction:column;
+	gap:6px;
+}
+.ad-stat-top {
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+}
+.ad-stat-label {
+	font-size:0.8rem;
+	color:#6B7280;
+}
+.ad-stat-icon {
+	width:28px;
+	height:28px;
+	border-radius:999px;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	font-size:0.9rem;
+}
+.ad-stat-icon.users     { background:#E0F2FE; color:#1D4ED8; }
+.ad-stat-icon.employers { background:#FEF3C7; color:#92400E; }
+.ad-stat-icon.jobs      { background:#ECFDF5; color:#166534; }
+.ad-stat-icon.pending   { background:#FEF2F2; color:#B91C1C; }
+
+.ad-stat-value {
+	font-size:1.4rem;
+	font-weight:700;
+	color:#111827;
+}
+.ad-stat-caption {
+	font-size:0.75rem;
+	color:#6B7280;
+}
+
+/* Section card */
+.ad-section {
+	margin-top:12px;
+}
+.ad-card {
+	border-radius:14px;
+	border:1px solid #E5E7EB;
+	background:#fff;
+	padding:14px 14px 10px;
+}
+.ad-card-header {
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+	gap:8px;
+	margin-bottom:8px;
+}
+.ad-card-title {
+	font-size:1rem;
+	font-weight:700;
+	color:#111827;
+	display:flex;
+	align-items:center;
+	gap:8px;
+	margin:0;
+}
+.ad-card-title i {
+	color:#309689;
+}
+.ad-card-sub {
+	font-size:0.8rem;
+	color:#6B7280;
+	margin:0;
+}
+.ad-card-right {
+	font-size:0.78rem;
+	color:#6B7280;
+}
+
+/* Table */
+.ad-table-wrapper {
+	overflow-x:auto;
+}
+.ad-table {
+	width:100%;
+	border-collapse:collapse;
+	font-size:0.84rem;
+}
+.ad-table th,
+.ad-table td {
+	padding:8px 6px;
+	border-bottom:1px solid #E5E7EB;
+	white-space:nowrap;
+	text-align:left;
+}
+.ad-table th {
+	font-size:0.78rem;
+	text-transform:uppercase;
+	color:#6B7280;
+	font-weight:600;
+	background:#F9FAFB;
+}
+.ad-table tr:last-child td {
+	border-bottom:none;
+}
+.ad-job-title {
+	font-weight:600;
+	color:#111827;
+}
+.ad-job-title a {
+	color:inherit;
+	text-decoration:none;
+}
+.ad-job-title a:hover {
+	text-decoration:underline;
+}
+
+/* Status pill */
+.ad-status-pill {
+	font-size:0.75rem;
+	padding:3px 8px;
+	border-radius:999px;
+	display:inline-flex;
+	align-items:center;
+	gap:4px;
+}
+.ad-status-pill.approved  { background:#DCFCE7; color:#166534; }
+.ad-status-pill.pending   { background:#FEF9C3; color:#854D0E; }
+.ad-status-pill.rejected  { background:#FEE2E2; color:#B91C1C; }
+.ad-status-pill.inactive  { background:#E5E7EB; color:#4B5563; }
+.ad-status-pill.draft     { background:#E5E7EB; color:#4B5563; }
+.ad-status-pill i {
+	font-size:0.45rem;
+}
+
+/* Empty state */
+.ad-empty {
+	border-radius:12px;
+	border:1px dashed #E5E7EB;
+	padding:12px 10px;
+	font-size:0.85rem;
+	color:#6B7280;
+	background:#F9FAFB;
+	display:flex;
+	align-items:flex-start;
+	gap:8px;
+}
+.ad-empty i {
+	color:#9CA3AF;
+	margin-top:2px;
+}
+
+/* Role distribution */
+.ad-role-row {
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	gap:8px;
+	font-size:0.8rem;
+	margin-bottom:6px;
+}
+.ad-role-label {
+	display:flex;
+	align-items:center;
+	gap:6px;
+}
+.ad-role-dot {
+	width:8px;
+	height:8px;
+	border-radius:999px;
+}
+.ad-role-dot.admin     { background:#F97316; }
+.ad-role-dot.staff     { background:#0EA5E9; }
+.ad-role-dot.employer  { background:#22C55E; }
+.ad-role-dot.candidate { background:#6366F1; }
+.ad-role-bar {
+	flex:1;
+	height:6px;
+	border-radius:999px;
+	background:#E5E7EB;
+	overflow:hidden;
+}
+.ad-role-bar-inner {
+	height:100%;
+	border-radius:999px;
+}
+.ad-role-bar-inner.admin     { background:#FDBA74; }
+.ad-role-bar-inner.staff     { background:#7DD3FC; }
+.ad-role-bar-inner.employer  { background:#86EFAC; }
+.ad-role-bar-inner.candidate { background:#A5B4FC; }
+
+.ad-role-count {
+	min-width:40px;
+	text-align:right;
+	color:#4B5563;
+}
+
+/* Action type in staff actions */
+.ad-action-type {
+	font-size:0.75rem;
+	padding:3px 8px;
+	border-radius:999px;
+	display:inline-flex;
+	align-items:center;
+	gap:4px;
+}
+.ad-action-type.approve    { background:#DCFCE7; color:#166534; }
+.ad-action-type.reject     { background:#FEE2E2; color:#B91C1C; }
+.ad-action-type.deactivate { background:#E5E7EB; color:#4B5563; }
+.ad-action-type.reactivate { background:#E0F2FE; color:#1D4ED8; }
+.ad-action-type.edit       { background:#FEF3C7; color:#92400E; }
+.ad-action-type i {
+	font-size:0.45rem;
+}
+
+/* Staff name pill */
+.ad-staff-pill {
+	display:inline-flex;
+	align-items:center;
+	gap:4px;
+	font-size:0.78rem;
+	color:#4B5563;
+}
+
+@media (max-width: 640px) {
+	.ad-header {
+		flex-direction:column;
+	}
+	.ad-actions {
+		width:100%;
+	}
+	.ad-btn-outline,
+	.ad-btn-primary {
+		width:100%;
+		justify-content:center;
+	}
+}

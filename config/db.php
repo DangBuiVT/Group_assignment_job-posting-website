@@ -1,6 +1,6 @@
 <?php 
     // connect to database
-   $db = mysqli_connect("localhost", "dang", "dangsdb123", "maiko_job_site");
+   $db = mysqli_connect("localhost", "thaibao", "Th@ib@o0309", "job_posting");
 
    if (!$db){
     echo 'connection error: ' . mysqli_connect_error();

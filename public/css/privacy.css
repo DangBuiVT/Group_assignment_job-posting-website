@@ -1,0 +1,232 @@
+.privacy-page {
+	max-width: 960px;
+	margin: 0 auto;
+	padding: 32px 16px 48px;
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	color: #111827;
+}
+
+/* Hero */
+.privacy-hero {
+	margin-bottom: 24px;
+	padding: 24px 20px;
+	border-radius: 18px;
+	background: radial-gradient(circle at top left, #3096891a 0, transparent 60%), #020617;
+	color: #F9FAFB;
+	position: relative;
+	overflow: hidden;
+}
+.privacy-hero::after {
+	content: '';
+	position: absolute;
+	right: -60px;
+	top: 10px;
+	width: 180px;
+	height: 180px;
+	background: radial-gradient(circle, rgba(48,150,137,0.18) 0, transparent 60%);
+	opacity: 0.9;
+}
+.privacy-chip-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin-bottom: 10px;
+}
+.privacy-chip {
+	font-size: 0.75rem;
+	padding: 4px 10px;
+	border-radius: 999px;
+	border: 1px solid rgba(148,163,184,0.6);
+	color: #E5E7EB;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background: rgba(15,23,42,0.7);
+	backdrop-filter: blur(4px);
+}
+.privacy-chip i {
+	font-size: 0.8rem;
+	color: #22C55E;
+}
+.privacy-title {
+	font-size: clamp(1.9rem, 2.5vw, 2.3rem);
+	font-weight: 800;
+	margin: 0 0 6px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.privacy-title i {
+	color: #22C55E;
+}
+.privacy-lead {
+	margin: 0 0 8px;
+	font-size: 0.98rem;
+	color: #E5E7EB;
+	max-width: 520px;
+}
+.privacy-meta {
+	font-size: 0.8rem;
+	color: #9CA3AF;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+}
+.privacy-meta span {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+.privacy-meta span i {
+	font-size: 0.75rem;
+}
+
+/* Content layout */
+.privacy-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 1.4fr);
+	gap: 24px;
+	align-items: flex-start;
+}
+@media (max-width: 900px) {
+	.privacy-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Main content */
+.privacy-section-card {
+	background: #ffffff;
+	border-radius: 16px;
+	border: 1px solid #E5E7EB;
+	padding: 18px 16px 16px;
+	margin-bottom: 14px;
+}
+.privacy-section-header {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 6px;
+}
+.privacy-section-icon {
+	width: 26px;
+	height: 26px;
+	border-radius: 999px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 0.9rem;
+}
+.privacy-section-icon.collect {
+	background: #EFF6FF;
+	color: #1D4ED8;
+}
+.privacy-section-icon.use {
+	background: #ECFDF5;
+	color: #166534;
+}
+.privacy-section-icon.cookies {
+	background: #FEF3C7;
+	color: #92400E;
+}
+.privacy-section-icon.share {
+	background: #FEF2F2;
+	color: #B91C1C;
+}
+.privacy-section-icon.rights {
+	background: #EEF2FF;
+	color: #4F46E5;
+}
+.privacy-section-icon.security {
+	background: #E0F2FE;
+	color: #0369A1;
+}
+.privacy-section-title {
+	font-size: 1.0rem;
+	font-weight: 700;
+	margin: 0;
+	color: #111827;
+}
+.privacy-section-desc {
+	font-size: 0.85rem;
+	color: #6B7280;
+	margin: 0 0 6px;
+}
+.privacy-section-body {
+	font-size: 0.9rem;
+	color: #374151;
+}
+.privacy-section-body p {
+	margin: 6px 0;
+}
+.privacy-ul {
+	margin: 6px 0 4px 0;
+	padding-left: 18px;
+}
+.privacy-ul li {
+	margin-bottom: 3px;
+}
+
+/* Side card */
+.privacy-aside-card {
+	background: #F9FAFB;
+	border-radius: 16px;
+	border: 1px solid #E5E7EB;
+	padding: 16px 14px;
+	font-size: 0.88rem;
+	color: #374151;
+}
+.privacy-aside-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 700;
+	margin-bottom: 5px;
+}
+.privacy-aside-title i {
+	color: #309689;
+}
+.privacy-aside-text {
+	font-size: 0.84rem;
+	color: #6B7280;
+	margin-bottom: 10px;
+}
+.privacy-aside-list {
+	margin: 6px 0 0;
+	padding-left: 16px;
+}
+.privacy-aside-list li {
+	margin-bottom: 4px;
+}
+.privacy-contact-box {
+	margin-top: 12px;
+	border-radius: 10px;
+	border: 1px dashed #CBD5F5;
+	background: #EEF2FF;
+	padding: 10px 10px;
+	font-size: 0.82rem;
+	color: #4B5563;
+}
+.privacy-contact-box strong {
+	color: #111827;
+}
+
+/* Bottom note */
+.privacy-bottom-note {
+	margin-top: 14px;
+	font-size: 0.8rem;
+	color: #6B7280;
+	border-top: 1px dashed #E5E7EB;
+	padding-top: 10px;
+}
+.privacy-bottom-note span {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+}
+.privacy-bottom-note i {
+	font-size: 0.8rem;
+	color: #F97316;
+}

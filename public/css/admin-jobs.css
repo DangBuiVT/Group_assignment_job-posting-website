@@ -1,0 +1,378 @@
+.admin-jobs-page {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 24px 16px 40px;
+}
+
+/* Header */
+.aj-header {
+	display:flex;
+	flex-wrap:wrap;
+	justify-content:space-between;
+	align-items:flex-start;
+	gap:12px;
+	margin-bottom:18px;
+}
+.aj-header-left {
+	display:flex;
+	flex-direction:column;
+	gap:6px;
+}
+.aj-title {
+	font-size:1.8rem;
+	font-weight:800;
+	color:#111827;
+	margin:0;
+	display:flex;
+	align-items:center;
+	gap:10px;
+}
+.aj-title i {
+	color:#309689;
+}
+.aj-sub {
+	font-size:0.95rem;
+	color:#6B7280;
+	margin:0;
+}
+.aj-actions {
+	display:flex;
+	align-items:center;
+	gap:8px;
+	flex-wrap:wrap;
+}
+.aj-btn-outline {
+	border-radius:999px;
+	border:1px solid #E5E7EB;
+	background:#F9FAFB;
+	color:#374151;
+	font-size:0.85rem;
+	padding:8px 14px;
+	display:inline-flex;
+	align-items:center;
+	gap:6px;
+	text-decoration:none;
+	cursor:pointer;
+}
+.aj-btn-outline:hover {
+	background:#E5E7EB;
+}
+
+/* Flash */
+.aj-flash {
+	border-radius:10px;
+	padding:10px 12px;
+	font-size:0.85rem;
+	margin-bottom:12px;
+	display:flex;
+	gap:8px;
+	align-items:flex-start;
+}
+.aj-flash-success {
+	background:#ECFDF5;
+	color:#166534;
+	border:1px solid #BBF7D0;
+}
+.aj-flash-error {
+	background:#FEF2F2;
+	color:#991B1B;
+	border:1px solid #FECACA;
+}
+.aj-flash i {
+	margin-top:2px;
+}
+
+/* Filters */
+.aj-filter-card {
+	border-radius:14px;
+	border:1px solid #E5E7EB;
+	background:#fff;
+	padding:12px 14px 10px;
+	margin-bottom:16px;
+}
+.aj-filter-row {
+	display:flex;
+	flex-wrap:wrap;
+	gap:10px;
+	align-items:flex-end;
+}
+.aj-filter-group {
+	display:flex;
+	flex-direction:column;
+	gap:4px;
+	font-size:0.8rem;
+	color:#374151;
+	min-width:160px;
+	flex:1;
+}
+.aj-filter-label {
+	font-weight:600;
+}
+.aj-filter-input,
+.aj-filter-select {
+	border-radius:8px;
+	border:1px solid #D1D5DB;
+	padding:7px 10px;
+	font-size:0.9rem;
+}
+.aj-filter-input:focus,
+.aj-filter-select:focus {
+	outline:none;
+	border-color:#309689;
+	box-shadow:0 0 0 1px #30968920;
+}
+.aj-filter-actions {
+	display:flex;
+	gap:8px;
+}
+.aj-btn-primary {
+	border-radius:999px;
+	border:none;
+	background:#309689;
+	color:#fff;
+	font-size:0.85rem;
+	padding:8px 14px;
+	display:inline-flex;
+	align-items:center;
+	gap:6px;
+	cursor:pointer;
+	font-weight:600;
+}
+.aj-btn-primary:hover {
+	background:#27786f;
+}
+.aj-btn-reset {
+	border-radius:999px;
+	border:1px solid #E5E7EB;
+	background:#fff;
+	color:#4B5563;
+	font-size:0.85rem;
+	padding:8px 14px;
+	display:inline-flex;
+	align-items:center;
+	gap:6px;
+	cursor:pointer;
+}
+.aj-btn-reset:hover {
+	background:#F3F4F6;
+}
+
+@media (max-width: 640px) {
+	.aj-filter-actions {
+		width:100%;
+	}
+	.aj-btn-primary,
+	.aj-btn-reset {
+		flex:1;
+		justify-content:center;
+	}
+}
+
+/* Table */
+.aj-card {
+	border-radius:14px;
+	border:1px solid #E5E7EB;
+	background:#fff;
+	padding:14px 14px 10px;
+}
+.aj-card-header {
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+	gap:8px;
+	margin-bottom:8px;
+}
+.aj-card-title {
+	font-size:1rem;
+	font-weight:700;
+	color:#111827;
+	display:flex;
+	align-items:center;
+	gap:8px;
+	margin:0;
+}
+.aj-card-title i {
+	color:#309689;
+}
+.aj-card-sub {
+	font-size:0.8rem;
+	color:#6B7280;
+	margin:0;
+}
+.aj-card-right {
+	font-size:0.78rem;
+	color:#6B7280;
+}
+
+.aj-table-wrapper {
+	overflow-x:auto;
+}
+.aj-table {
+	width:100%;
+	border-collapse:collapse;
+	font-size:0.84rem;
+}
+.aj-table th,
+.aj-table td {
+	padding:8px 6px;
+	border-bottom:1px solid #E5E7EB;
+	white-space:nowrap;
+	text-align:left;
+}
+.aj-table th {
+	font-size:0.78rem;
+	text-transform:uppercase;
+	color:#6B7280;
+	font-weight:600;
+	background:#F9FAFB;
+}
+.aj-table tr:last-child td {
+	border-bottom:none;
+}
+.aj-job-title {
+	font-weight:600;
+	color:#111827;
+}
+.aj-job-title a {
+	color:inherit;
+	text-decoration:none;
+}
+.aj-job-title a:hover {
+	text-decoration:underline;
+}
+
+/* Status pill */
+.ad-status-pill {
+	font-size:0.75rem;
+	padding:3px 8px;
+	border-radius:999px;
+	display:inline-flex;
+	align-items:center;
+	gap:4px;
+}
+.ad-status-pill.approved  { background:#DCFCE7; color:#166534; }
+.ad-status-pill.pending   { background:#FEF9C3; color:#854D0E; }
+.ad-status-pill.rejected  { background:#FEE2E2; color:#B91C1C; }
+.ad-status-pill.inactive  { background:#E5E7EB; color:#4B5563; }
+.ad-status-pill.draft     { background:#E5E7EB; color:#4B5563; }
+.ad-status-pill i {
+	font-size:0.45rem;
+}
+
+/* Empty */
+.aj-empty {
+	border-radius:12px;
+	border:1px dashed #E5E7EB;
+	padding:12px 10px;
+	font-size:0.85rem;
+	color:#6B7280;
+	background:#F9FAFB;
+	display:flex;
+	align-items:flex-start;
+	gap:8px;
+}
+.aj-empty i {
+	color:#9CA3AF;
+	margin-top:2px;
+}
+
+/* Job actions */
+.aj-actions-col {
+	display:flex;
+	flex-wrap:wrap;
+	gap:6px;
+}
+.aj-chip-link {
+	border-radius:999px;
+	border:1px solid #E5E7EB;
+	background:#F9FAFB;
+	color:#4B5563;
+	font-size:0.75rem;
+	padding:4px 8px;
+	display:inline-flex;
+	align-items:center;
+	gap:4px;
+	text-decoration:none;
+	cursor:pointer;
+}
+.aj-chip-link:hover {
+	background:#E5E7EB;
+}
+.aj-chip-btn {
+	border-radius:999px;
+	border:none;
+	background:#F9FAFB;
+	color:#4B5563;
+	font-size:0.75rem;
+	padding:4px 8px;
+	display:inline-flex;
+	align-items:center;
+	gap:4px;
+	cursor:pointer;
+}
+.aj-chip-btn.approve  { color:#166534; background:#DCFCE7; }
+.aj-chip-btn.reject   { color:#B91C1C; background:#FEE2E2; }
+.aj-chip-btn.deact    { color:#4B5563; background:#E5E7EB; }
+.aj-chip-btn.react    { color:#1D4ED8; background:#DBEAFE; }
+
+.aj-chip-btn:hover {
+	filter:brightness(0.96);
+}
+
+/* Pagination */
+.aj-pagination {
+	margin-top:10px;
+	display:flex;
+	justify-content:flex-end;
+	align-items:center;
+	gap:4px;
+	font-size:0.8rem;
+}
+.aj-page-btn {
+	min-width:30px;
+	height:30px;
+	border-radius:999px;
+	border:1px solid #E5E7EB;
+	background:#fff;
+	color:#374151;
+	display:inline-flex;
+	align-items:center;
+	justify-content:center;
+	text-decoration:none;
+	cursor:pointer;
+}
+.aj-page-btn.active {
+	background:#309689;
+	color:#fff;
+	border-color:#309689;
+	font-weight:600;
+}
+.aj-page-btn:hover:not(.active) {
+	background:#F3F4F6;
+}
+.aj-page-info {
+	margin-right:auto;
+	color:#6B7280;
+}
+
+@media (max-width: 640px) {
+	.aj-header {
+		flex-direction:column;
+	}
+	.aj-actions {
+		width:100%;
+	}
+	.aj-btn-outline {
+		width:100%;
+		justify-content:center;
+	}
+	.aj-pagination {
+		flex-wrap:wrap;
+		justify-content:center;
+	}
+	.aj-page-info {
+		width:100%;
+		text-align:center;
+		margin-right:0;
+	}
+}
