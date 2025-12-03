@@ -24,20 +24,21 @@ class EmployerDetailController {
 
 		// Không tìm thấy -> 404
 		if (!$employer) {
-			http_response_code(404);
-
-			$pageTitle = 'Employer not found – Maiko Job Site';
-			$pageDesc  = 'The employer profile you are looking for does not exist or is no longer available.';
-			$canonical = $baseUrl . 'employer-detail';
-			$ogImage   = $baseUrl . 'images/og-default-employer.png';
-
-			$view_file = __DIR__ . '/../../resources/views/employer-detail.php';
-			$flash     = [];
-			$errors    = [];
-			$jobs      = [];
-
-			require __DIR__ . '/../../resources/views/layout.php';
-			return;
+			header("Location: /not-found");
+			exit;
+			/* http_response_code(404); */
+			/**/
+			/* $pageTitle = 'Employer not found - Maiko Job Site'; */
+			/* $pageDesc  = 'The employer profile you are looking for does not exist or is no longer available.'; */
+			/* $canonical = $baseUrl . 'employer-detail'; */
+			/* $ogImage   = $baseUrl . 'images/og-default-employer.png'; */
+			/**/
+			/* $view_file = __DIR__ . '/../../resources/views/employer-detail.php'; */
+			/* $flash     = []; */
+			/* $errors    = []; */
+			/* $jobs      = []; */
+			/**/
+			/* require __DIR__ . '/../../resources/views/layout.php'; */
 		}
 
 		// Quyền xem: jobs trong profile

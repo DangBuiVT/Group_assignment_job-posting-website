@@ -184,7 +184,7 @@ function admin_job_status_class(string $status): string {
 						<tr>
 							<td class="aj-job-title">
 								<?php if ($slug): ?>
-									<a href="<?= e($baseUrl . 'jobs/' . $slug) ?>" target="_blank">
+									<a href="<?= e($baseUrl . 'jobs?slug=' . $slug) ?>" target="_blank">
 										<?= e($title) ?>
 									</a>
 								<?php else: ?>
@@ -204,7 +204,7 @@ function admin_job_status_class(string $status): string {
 							<td>
 								<div class="aj-actions-col">
 									<?php if ($slug): ?>
-										<a href="<?= e($baseUrl . 'jobs/' . $slug) ?>" target="_blank" class="aj-chip-link">
+										<a href="<?= e($baseUrl . 'job-detail?slug=' . $slug) ?>" target="_blank" class="aj-chip-link">
 											<i class="fa-solid fa-arrow-up-right-from-square"></i>
 											View
 										</a>
